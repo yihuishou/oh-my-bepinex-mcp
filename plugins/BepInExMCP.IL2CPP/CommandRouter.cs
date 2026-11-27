@@ -69,7 +69,9 @@ internal sealed class CommandRouter
                         string gameDirectory = "";
                         try
                         {
-                            gameDirectory = System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName;
+                            gameDirectory =
+                                System.IO.Directory.GetParent(UnityEngine.Application.dataPath)?.FullName
+                                ?? UnityEngine.Application.dataPath;
                         }
                         catch (Exception)
                         {
